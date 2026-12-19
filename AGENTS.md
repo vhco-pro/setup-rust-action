@@ -14,3 +14,8 @@ GitHub-hosted job. Its native host tests cover Linux, macOS and Windows.
 
 - Run `python3 -m unittest discover -s tests` and `actionlint`.
 - Keep the rustup installer version and every platform checksum aligned.
+
+## Repository maintenance
+
+Use the [maintenance settings](.vh-adlc/maintenance.yaml) for this repository.
+The owner has opted in to vh-adlc enabling the applicable GitHub security settings.

@@ -1,0 +1,3 @@
+schema_version: 1
+repository: vhco-pro/setup-rust-action
+security_settings: apply
