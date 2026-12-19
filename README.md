@@ -13,7 +13,7 @@ steps:
   - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     with:
       persist-credentials: false
-  - uses: vhco-pro/setup-rust-action@RELEASE_COMMIT_SHA
+  - uses: vhco-pro/setup-rust-action@769912ec49bd9d0d43b7046df2baef6a8b282572 # v0.1.0
     with:
       toolchain-file: rust-toolchain.toml
   - run: cargo --version
