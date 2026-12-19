@@ -1,0 +1,22 @@
+name: Setup Rust
+description: Install a checksum-verified rustup and an exact stable Rust toolchain
+branding:
+  icon: terminal
+  color: blue
+inputs:
+  toolchain-file:
+    description: Path to the consumer rust-toolchain.toml file
+    default: rust-toolchain.toml
+outputs:
+  rust-version:
+    description: Installed Rust release
+    value: ${{ steps.rust.outputs.rust-version }}
+runs:
+  using: composite
+  steps:
+    - name: Install pinned Rust
+      id: rust
+      shell: bash
+      env:
+        TOOLCHAIN_FILE: ${{ inputs.toolchain-file }}
+      run: python "$GITHUB_ACTION_PATH/scripts/setup.py" --toolchain-file "$TOOLCHAIN_FILE"

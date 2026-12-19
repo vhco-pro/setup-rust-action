@@ -1,0 +1,16 @@
+# Repository instructions
+
+Read the personal conventions at
+https://github.com/vhco-pro/docs/blob/bde4301e1da4e73f3fb564a1323dcaa6310819f0/AGENTS.md
+and follow the relevant task routes. Read coding, testing, GitHub Actions,
+delivery, repository security and shared delivery before changing this action.
+
+## Product profile
+
+The public composite action installs an exact Rust toolchain into a consumer's
+GitHub-hosted job. Its native host tests cover Linux, macOS and Windows.
+
+## Local verification
+
+- Run `python3 -m unittest discover -s tests` and `actionlint`.
+- Keep the rustup installer version and every platform checksum aligned.

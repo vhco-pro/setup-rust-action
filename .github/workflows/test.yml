@@ -1,0 +1,46 @@
+name: Test
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions: {}
+defaults:
+  run:
+    shell: bash
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python -m unittest discover -s tests
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel, windows-2025]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      CARGO_HOME: ${{ github.workspace }}/.tools/cargo
+      RUSTUP_HOME: ${{ github.workspace }}/.tools/rustup
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./
+        id: setup
+        with:
+          toolchain-file: tests/fixture/rust-toolchain.toml
+      - name: Verify native toolchain
+        env:
+          INSTALLED: ${{ steps.setup.outputs.rust-version }}
+        run: |
+          test "$(rustc --version | cut -d ' ' -f 2)" = "$INSTALLED"
+          cargo clippy --version
+          rustfmt --version
